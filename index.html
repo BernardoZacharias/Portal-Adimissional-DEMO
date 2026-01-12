@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestock – Check List Admissional</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <!-- Primary CDN (cdnjs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Fallback CDN (jsDelivr) via loader -->
+  <script>
+  (function(){
+    function loadFallback(){
+      if (typeof JSZip === 'undefined') {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+        document.head.appendChild(s);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(loadFallback, 1000); });
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    
+    <div class="container" style="padding-top:1.5rem; padding-bottom:1rem; display:flex; align-items:center; gap:.9rem;">
+      <div class="brand">
+        <img src="assets/img/logo-gestock.png" alt="Gestock" onerror="this.style.display='none'"/>
+        <div class="brand-title">
+          <h1>Check List Admissional</h1>
+          <small>Preencha o fomrulário com seus dados e clique em "Enviar"</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:4rem;">
+    <div class="card" style="padding:1rem; margin:1rem 0;">
+      <p class="hint">As informações abaixo serão usadas apenas para sua admissão. Antes de enviar, confira se os arquivos estão legíveis.</p>
+    </div>
+
+    <form id="formAdmissao" class="grid" style="gap:2rem;">
+
+      <section class="card" style="padding:1.25rem;">
+        <h2 class="section-title">1) Dados Pessoais</h2>
+        <div class="grid sm-2 md-3 lg-3" style="margin-top:1rem;">
+          <label>Nome completo <span class="req"></span><input name="nome" required /></label>
+          <label>E-mail<input name="email" type="email" /></label>
+          <label>Telefone celular<input name="celular" /></label>
+          <label>Endereço <span class="req"></span><input name="endereco" required /></label>
+          <label>Bairro<input name="bairro" /></label>
+          <label>Cidade<input name="cidade" /></label>
+          <label>Estado<input name="estado" /></label>
+          <label>CEP<input name="cep" /></label>
+          <label>Data de Nascimento<input name="data_nascimento" type="date" /></label>
+          <label>Naturalidade<input name="naturalidade" /></label>
+          <label>Estado civil
+            <select name="estado_civil">
+              <option value="">Selecione…</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option>
+            </select>
+          </label>
+          <label>Nº de filhos<input name="num_filhos" type="number" min="0" value="0" /></label>
+          <label>Cargo (pretendido/contratado)<input name="cargo" /></label>
+          <label>Data de admissão<input name="data_admissao" type="date" /></label>
+        </div>
+      </section>
+
+      <section class="card" style="padding:1.25rem;">
+        <h2 class="section-title">2) Informações Complementares</h2>
+        <div class="grid sm-2 md-3" style="margin-top:1rem;">
+          <label>RG (nº/órgão emissor)<input name="rg_num" /></label>
+          <label>CPF<input name="cpf_num" /></label>
+          <label>CNH / Categoria<input name="cnh_cat" /></label>
+          <label>Título de Eleitor (nº/Seção/Zona)<input name="titulo_info" placeholder="Número – Seção – Zona" /></label>
+          <label>Carteira Profissional / Série<input name="ctps_info" /></label>
+          <div>PIS<input name="pis_num" /></div>
+          <label>Tamanho de uniforme
+            <select name="uniforme"><option value="">Selecione…</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>EG</option></select>
+          </label>
+        </div>
+        <hr style="margin:1rem 0"/>
+        <div class="grid sm-2 md-3" style="margin-top:.5rem;">
+          <div>Banco<input name="banco" /></div>
+          <section>Agência<input name="agencia" /></section>
+          <div>Conta<input name="conta" /></div>
+          <label>Tipo de conta
+            <select name="tipo_conta"><option value="">Selecione…</option><option>Corrente</option><option>Salário</option><option>Poupança</option></select>
+          </label>
+          <label>Opta por vale quinzenal (40%)?<select name="vale_quinzenal"><option>Não</option><option>Sim</option></select></label>
+          <label>Vai utilizar Vale-Transporte?<select name="vale_transporte"><option>Não</option><option>Sim</option></select></label>
+          <label>Passagens/dia (residência ⇄ trabalho)
+            <select name="vt_qtd"><option value="">Selecione…</option><option>02</option><option>03</option><option>04</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" style="padding:1.25rem;">
+        <h2 class="section-title">3) Documentos pessoais</h2>
+        <p class="hint" style="margin:.5rem 0 1rem">Envie cópias digitais (PDF, JPG, PNG). Itens marcados com <span style="color:#ef4444">*</span> são obrigatórios.</p>
+
+        <div class="grid md-2" style="align-items:start;">
+          <div class="grid" style="gap:1rem;">
+            <div><label class="req">RG (frente e verso)</label><input type="file" name="rg" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div><label class="req">CPF</label><input type="file" name="cpf" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div><label>CNH (se possuir)</label><input type="file" name="cnh" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div><label class="req">Título de Eleitor</label><input type="file" name="titulo" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div><label>Certificado de Reservista (se possuir)</label><input type="file" name="reservista" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div><label class="req">Comprovante de Endereço (atual)</label><input type="file" name="endereco_doc" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div><label class="req">Comprovante de Escolaridade</label><input type="file" name="escolaridade" accept=".pdf,.jpg,.jpeg,.png" required></div>
+            <div><label>Certidão de Casamento (se casado)</label><input type="file" name="certidao_casamento" accept=".pdf,.jpg,.jpeg,.png"></div>
+          </div>
+
+          <div class="grid" style="gap:1rem;">
+            <div><label>Certidões de Nascimento dos filhos (se tiver)</label><input type="file" name="certidoes_filhos" accept=".pdf,.jpg,.jpeg,.png" multiple><p class="hint">Se menores de 14 anos, inclua também a carteira de vacinação.</p></div>
+            <div><label>Cartão do PIS/Cartão Cidadão</label><input type="file" name="pis" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div><label>Carteira de Trabalho (páginas com foto, número e série)</label><input type="file" name="ctps" accept=".pdf,.jpg,.jpeg,.png" multiple></div>
+            <div><label>Certificados de cursos</label><input type="file" name="cursos" accept=".pdf,.jpg,.jpeg,.png" multiple></div>
+            <div><label>Cartão SUS</label><input type="file" name="sus" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div><label>Currículo atualizado</label><input type="file" name="curriculo" accept=".pdf,.doc,.docx"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="padding:1.25rem;">
+        <h2 class="section-title">4) Foto 3x4</h2>
+        <p class="hint" style="margin-bottom:1rem">
+          Envie uma foto 3x4 recente (JPG/PNG). O sistema cria uma prévia para conferir o enquadramento.
+        </p>
+        <div style="align-items:start;">
+          <div>
+            <label class="req" style="margin-bottom:.25rem">Foto 3x4</label>
+            <input type="file" name="foto1" accept="image/*" required>
+            <img id="prev1" class="preview" alt="Prévia da foto 3x4"/>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button type="button" id="btnValidar" class="btn btn-ghost">Validar requisitos</button>
+        <button type="button" id="btnZip" class="btn btn-primary">Enviar</button>
+        <div id="statusArea" style="margin-top:.5rem;">
+          <div id="progressWrapper" class="progress-wrapper hidden">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <span id="status" class="hint"></span>
+        </div>
+      </section>
+
+      <div id="faltantes" class="card hidden" style="padding:1rem;"></div>
+    </form>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <footer class="footer-dev">
+    <span><strong>Developed by Bernardo Zacharias</strong></span>
+  </footer>
+  
+</body>
+</html>
+
+</body>
+</html>
